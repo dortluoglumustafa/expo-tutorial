@@ -1,3 +1,5 @@
+// The purpose of this file is to display a modal which the user can choose emojis from.
+// The emojis are displayed in emoji-sticker.tsx
 import { PropsWithChildren } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 

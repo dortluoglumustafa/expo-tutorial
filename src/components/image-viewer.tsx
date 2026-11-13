@@ -1,3 +1,4 @@
+// Returns an image component that is displayed on the index page.
 import { Image, type ImageSource } from 'expo-image';
 import { StyleSheet } from 'react-native';
 

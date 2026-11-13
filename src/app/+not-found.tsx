@@ -1,16 +1,20 @@
+// Is rendered for non-existent links. Has a title: 'Oops! Not Found'
+// and has a link to "/(tabs)"
 import { Link, Stack } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 export default function NotFoundScreen() {
-  return (
-    <>
+  const notfound =  <>
       <Stack.Screen options={{ title: 'Oops! Not Found' }} />
       <View style={styles.container}>
-        <Link href="/" style={styles.button}>
+        <Link href="/(tabs)" style={styles.button}>
           Go back to Home screen!
         </Link>
       </View>
-    </>
+    </>;
+    console.dir(notfound);
+  return (
+    notfound
   );
 }
 

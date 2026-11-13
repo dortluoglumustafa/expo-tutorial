@@ -1,3 +1,5 @@
+// enables swiping between tabs throuh the tab layout.
+// is different from Stacks where layouts lie on top of another 
 import { NativeTabs } from 'expo-router/native-tabs';
 
 export default function TabLayout() { // the name of the fxn could be anything

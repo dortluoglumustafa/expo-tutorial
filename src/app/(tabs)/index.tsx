@@ -1,3 +1,7 @@
+// Allows you to select an image and put it on the page layout.
+// Lets you choose an emoji from the emoji-picker modal, which has emoji-list inside.
+// Another component is the emoji which appears after getting chosen.
+// That emoji object is an emoji-sticker component.
 import { useState } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
@@ -35,6 +39,8 @@ export default function Index() {
     }
   };
 
+  // Sets showAppOptions to false, making the default buttons appear back.
+  // Take a look at the  { showAppOptions ? (...) : (...) } conditional below.
   const onReset = () => {
     setShowAppOptions(false);
   };
@@ -48,6 +54,7 @@ export default function Index() {
     setIsModalVisible(false);
   };
 
+  // Downloads the image on local
   const onSaveImageAsync = async () => {
     // we will implement this later
   };
@@ -56,8 +63,10 @@ export default function Index() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.imageContainer}>
-        <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
-        {pickedEmoji && <EmojiSticker imageSize={40} stickerSource={pickedEmoji} /> }
+        <View>
+            <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
+            {pickedEmoji && <EmojiSticker imageSize={40} stickerSource={pickedEmoji} /> } 
+        </View>
       </View>
 
       {/* Buttons: 1. Choose a photo and Use this photo

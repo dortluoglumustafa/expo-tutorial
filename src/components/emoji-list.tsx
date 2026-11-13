@@ -1,3 +1,5 @@
+// Lists all possible emojis to choose from. 
+// It is put inside the emoji-picker component, the modal which opens to display emojis.
 import { FlatList, Pressable, StyleSheet } from 'react-native';
 import { Image, type ImageSource } from 'expo-image';
 
@@ -16,7 +18,7 @@ const emoji: ImageSource[] = [
   require('@/assets/images/emoji6.png'),
 ];
 
-
+// onSelect is setPickedEmoji, onCloseModal is onModalClose
 export default function EmojiList({ onSelect, onCloseModal }: Props) {
   return (
     <FlatList
