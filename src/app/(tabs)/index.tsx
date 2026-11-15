@@ -2,11 +2,13 @@
 // Lets you choose an emoji from the emoji-picker modal, which has emoji-list inside.
 // Another component is the emoji which appears after getting chosen.
 // That emoji object is an emoji-sticker component.
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
+import * as MediaLibrary from 'expo-media-library';
 import * as ImagePicker from 'expo-image-picker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { ImageSource } from 'expo-image';
+import { captureRef } from 'react-native-view-shot';
 
 import Button from '@/components/button';
 import ImageViewer from '@/components/image-viewer';
@@ -19,11 +21,21 @@ import EmojiSticker from '@/components/emoji-sticker';
 const PlaceholderImage = require('@/assets/images/background-image.png');
 
 export default function Index() {
+  const imageRef = useRef<ComponentRef<typeof View>>(null);
+  const [permissionResponse, requestPermission] = MediaLibrary.usePermissions();
+
   // Variable and function declarations
   const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
   const [showAppOptions, setShowAppOptions] = useState<boolean>(false);
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const [pickedEmoji, setPickedEmoji] = useState<ImageSource | undefined>(undefined);
+
+  useEffect(() => {
+    // The photo library only exists on phones, so skip this on web
+    if (Platform.OS !== 'web' && !permissionResponse?.granted) {
+      requestPermission();
+    }
+  }, []);
 
   const pickImageAsync = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -54,21 +66,46 @@ export default function Index() {
     setIsModalVisible(false);
   };
 
-  // Downloads the image on local
   const onSaveImageAsync = async () => {
-    // we will implement this later
+    if (Platform.OS !== 'web') {
+      // Phone: capture the view and save it to the photo library
+      try {
+        const localUri = await captureRef(imageRef, { height: 440, quality: 1 });
+        await MediaLibrary.Asset.create(localUri);
+        alert('Saved!');
+      } catch (e) {
+        console.log(e);
+      }
+    } else {
+      // Web: there is no photo library, so download the image as a file
+      try {
+        const dataUrl = await captureRef(imageRef, {
+          format: 'jpg',
+          quality: 0.95,
+          result: 'data-uri',
+        });
+
+        const link = document.createElement('a');
+        link.download = 'sticker-smash.jpeg';
+        link.href = dataUrl;
+        link.click();
+      } catch (e) {
+        console.log(e);
+      }
+    }
   };
+
 
   // The output to return
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.imageContainer}>
-        <View>
+        <View ref={imageRef} collapsable={false}>
             <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
             {pickedEmoji && <EmojiSticker imageSize={40} stickerSource={pickedEmoji} /> } 
         </View>
       </View>
-
+    
       {/* Buttons: 1. Choose a photo and Use this photo
        If the user chooses the photo, showAppOptions becomes true, and instead
         2. Reset, +, Save buttons appear.*/}
